@@ -3,10 +3,14 @@ workflow:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH
 
-include:
-  - component: $CI_SERVER_FQDN/dclint/ci-component/dclint@v1.0.0
-    inputs:
-      target: docker-compose.yaml
-      rules:
-        - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-        - if: $CI_COMMIT_BRANCH
+stages:
+  - lint
+
+dclint:
+  stage: lint
+  image: zavoloklom/dclint:latest
+  script:
+    - dclint docker-compose.yaml
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH
