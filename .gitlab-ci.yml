@@ -1,3 +1,6 @@
+include:
+  - template: Jobs/Secret-Detection.gitlab-ci.yml
+
 workflow:
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
@@ -5,6 +8,7 @@ workflow:
 
 stages:
   - lint
+  - test
 
 dclint:
   stage: lint
