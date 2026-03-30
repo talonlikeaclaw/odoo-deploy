@@ -7,7 +7,13 @@ variables:
 workflow:
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes:
+        - docker-compose.yaml
+        - .gitlab-ci.yml
     - if: $CI_COMMIT_BRANCH == "main"
+      changes:
+        - docker-compose.yaml
+        - .gitlab-ci.yml
 
 stages:
   - lint
@@ -30,4 +36,8 @@ dclint:
     expire_in: 1 month
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes:
+        - docker-compose.yaml
     - if: $CI_COMMIT_BRANCH == "main"
+      changes:
+        - docker-compose.yaml
