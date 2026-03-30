@@ -8,9 +8,19 @@ stages:
 
 dclint:
   stage: lint
-  image: zavoloklom/dclint:latest
+  image:
+    name: zavoloklom/dclint:alpine
+    entrypoint:
+      - ''
   script:
-    - dclint docker-compose.yaml
+    - /bin/dclint docker-compose.yaml -f codeclimate -o gl-codequality-dclint.json
+  artifacts:
+    when: always
+    paths:
+      - gl-codequality-dclint.json
+    reports:
+      codequality: gl-codequality-dclint.json
+    expire_in: 1 month
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH
